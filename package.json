@@ -1,0 +1,30 @@
+{
+	"name": "pi-codex-mimic",
+	"version": "0.1.0",
+	"description": "Pi plugin that mimics Codex CLI slash commands: /goal, /side, /btw, and /skill:poteto-help.",
+	"type": "module",
+	"keywords": [
+		"pi-package",
+		"pi-extension",
+		"codex",
+		"goal",
+		"side"
+	],
+	"license": "MIT",
+	"files": [
+		"index.ts",
+		"skills/",
+		"README.md"
+	],
+	"pi": {
+		"extensions": [
+			"./index.ts"
+		]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*",
+		"@earendil-works/pi-tui": "*",
+		"typebox": "*"
+	}
+}

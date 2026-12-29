@@ -476,8 +476,10 @@ async function openLiveSideChat(args: string, ctx: ExtensionCommandContext): Pro
 			let busy = false;
 			let cachedWidth: number | undefined;
 			let cachedLines: string[] | undefined;
+			let closed = false;
 
 			const refresh = () => {
+				if (closed) return;
 				cachedWidth = undefined;
 				cachedLines = undefined;
 				tui.requestRender();
@@ -558,7 +560,8 @@ async function openLiveSideChat(args: string, ctx: ExtensionCommandContext): Pro
 				if (!text) return;
 				editor.setText("");
 				refresh();
-				if (/^\/side$/i.test(text)) {
+				if (/^\/(?:side|btw)$/i.test(text)) {
+					closed = true;
 					done();
 					return;
 				}
@@ -610,6 +613,7 @@ async function openLiveSideChat(args: string, ctx: ExtensionCommandContext): Pro
 
 			const handleInput = (data: string) => {
 				if (matchesKey(data, Key.escape)) {
+					closed = true;
 					done();
 					return;
 				}
@@ -627,6 +631,9 @@ async function openLiveSideChat(args: string, ctx: ExtensionCommandContext): Pro
 					cachedLines = undefined;
 				},
 				handleInput,
+				dispose: () => {
+					closed = true;
+				},
 			};
 		});
 	} finally {
